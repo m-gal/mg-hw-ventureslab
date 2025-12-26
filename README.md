@@ -47,10 +47,11 @@ we got the first glimpse about data:
 </p>
 
 <div style="page-break-before: always;"></div>
+
 In the *Descriptive statistics* we can see that for the some numeric columns the
 `max` is much more than `99% percentiles`. There are can be outliers.
 Gonna check it additionally with the
-[**Z-Score method**](https://medium.com/@akashsri306/detecting-anomalies-with-z-scores-a-practical-approach-2f9a0f27458d).\
+[**Z-Score method**](https://www.statisticshowto.com/probability-and-statistics/z-score/).\
 ** _Z-scores assume a normal distribution, which may not be in the case_.
 
 <p align="center">
