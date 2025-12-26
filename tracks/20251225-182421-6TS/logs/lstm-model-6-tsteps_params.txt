@@ -1,0 +1,2 @@
+{'_batch_size': 64, '_epochs': 50, '_optimizer': <keras.optimizers.optimizer_v2.rmsprop.RMSprop object at 0x000001F73AD85FF0>, '_loss': <keras.losses.MeanAbsoluteError object at 0x000001F73AD849A0>, '_metrics': <keras.metrics.metrics.MeanAbsolutePercentageError object at 0x000001F73AD87E20>}
+<tf.Variable 'learning_rate:0' shape=() dtype=float32, numpy=0.001>

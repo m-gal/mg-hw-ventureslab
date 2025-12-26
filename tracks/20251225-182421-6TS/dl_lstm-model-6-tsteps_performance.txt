@@ -1,0 +1,24 @@
+Train set: d:\dprojects\homeworks\mg-hw-ventureslab\data\players_train.csv
+Test set: d:\dprojects\homeworks\mg-hw-ventureslab\data\players_train.csv
+
+TRAIN set:
+        MAE = 0.842780808119699
+	MAPE = 14691137091961.584
+	%DIFF = 5.213225781166944
+        R2-Score = 0.582639883296535
+	RMSE = 16.0718592677149
+        
+VAL set:
+        MAE = 1.0055890874905788
+	MAPE = 16188844385911.174
+	%DIFF = 10.925566808999443
+        R2-Score = 0.5088147487952295
+	RMSE = 20.888428387068327
+        
+TEST set:
+        tMAE = 1.0960059537523987
+	MAPE = 36121117312200.94
+	%DIFF = 11.4409917444035
+        R-Score = 0.510387158909062
+	RMSE = 21.575096241708962
+        

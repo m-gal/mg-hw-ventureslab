@@ -1,0 +1,92 @@
+def model_rnn(
+    inputs,
+    features_space,
+    optimizer,
+    loss,
+    metrics,
+    print_summary=True,
+    tsteps=N_TIMESTEPS,  # Number of time steps in input data
+):
+    """
+    DO NOT USE:
+    1. The 'kernel_initializer' and 'recurrent_initializer' for LSTM layer
+    2. keras.layers.BatchNormalization in RNN before recurrent layer
+
+    """
+    ALPHA = 0.05
+    INITIALIZER = tf.keras.initializers.GlorotNormal(seed=RND_STATE)
+
+    # You needs 'input' and 'encoded_features' as a lists
+    inputs_list = list(inputs.values())
+    normalized_features = list(features_space["normalized"].values())
+    encoded_features = list(features_space["encoded"].values())
+    embedded_features = list(features_space["embedded"].values())
+
+    # * Combine different features into separated tensors
+    concat_normed = tf.keras.layers.concatenate(normalized_features, name="concat_normed")
+    concat_encoded = tf.keras.layers.concatenate(encoded_features, name="concat_encoded")
+    # concat_encoded = tf.cast(concat_encoded, dtype=tf.float32)
+
+    # * Concatenated embedded features
+    # concat_embedded = tf.keras.layers.concatenate(embedded_features, axis=2, name="concat_embedded")
+    # reshaped_embedded = tf.keras.layers.Reshape((32, -1), name="reshaped_embed")(concat_embedded)
+
+    # * Combine input features into a single tensor
+    all = tf.keras.layers.concatenate(
+        [
+            concat_normed,
+            concat_encoded,
+            # reshaped_embedded,
+        ],
+        name="all",
+    )
+    lstm = tf.keras.layers.LSTM(
+        units=128,
+        name="lstm_1",
+        dropout=0.0,
+        recurrent_dropout=0.0,
+        return_sequences=False,
+    )(all)
+    # x = MyAttention(name="attention")(x)
+    # x = tf.keras.layers.Dropout(0.5)(x)
+    dense_1 = tf.keras.layers.Dense(
+        units=512,
+        activation=tf.keras.layers.LeakyReLU(),
+        kernel_regularizer=tf.keras.regularizers.l2(0.01),
+        name="dense_1",
+        kernel_initializer=INITIALIZER,
+    )(lstm)
+    dense_2 = tf.keras.layers.Dense(
+        units=126,
+        activation=tf.keras.layers.LeakyReLU(),
+        kernel_regularizer=tf.keras.regularizers.l2(0.01),
+        name="dense_2",
+        kernel_initializer=INITIALIZER,
+    )(dense_1)
+    # * Output layer
+    out = tf.keras.layers.Dense(
+        units=1,
+        activation=tf.keras.layers.LeakyReLU(alpha=ALPHA),
+        name="prediction",
+        kernel_initializer=INITIALIZER,
+    )(dense_2)
+
+    outputs = [out]
+    model = tf.keras.Model(
+        inputs_list,
+        outputs,
+        name=f"lstm-model-{tsteps}-tsteps",
+    )
+    model.compile(
+        optimizer=optimizer,
+        loss=loss,
+        metrics=metrics,
+        loss_weights=None,
+    )
+
+    if print_summary:
+        print(model.summary(line_length=150))
+
+    model.reset_states()
+    return model
+
