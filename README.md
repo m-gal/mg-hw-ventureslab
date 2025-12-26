@@ -166,6 +166,7 @@ using the [**pandas-profiling**](https://pypi.org/project/ydata-profiling/) pack
 _Could be found in the [./reports](./reports) folder._
 
 <div style="page-break-before: always;"></div>
+
 ---
 ## Task 2. Perform an exploratory analysis to answer.
 ### Which metrics would you use to define a high-value player?
@@ -361,7 +362,7 @@ But for the purposes of this homework, I'll treat them as "the happy chikens wit
 <div style="page-break-before: always;"></div>
 
 ---
-## 4. - Modeling Task - Option A - Forecast monthly deposits.
+## Task 4. - Modeling Task - Option A - Forecast monthly deposits.
 Due our data contains a **time-stream** nature we will develop a **[LSTM neural net](https://medium.com/@ottaviocalzone/an-intuitive-explanation-of-lstm-a035eb6ab42c) for Time Series.**\
 Our model will forecast at **player level** the **'deposit_sum'** for the next month eating data
 from previous months represented as Time Series.\
@@ -478,7 +479,7 @@ Max Residual:                           1707.708005
 
 
 ---
-## 5. Describe how you would implement your solution in a real production environment.
+## Task 5. Describe how you would implement your solution in a real production environment.
 ###
 To push **'Monthly Deposit Prediction Model'** from MVP to real money-making assistant
 for real business operations, I would offer to build kind of an 'automated assembly line'.
@@ -512,7 +513,7 @@ Also we should to monitor incoming feature distributions for data drift detectio
 to model performance "actually updated".
 
 ----
-## 6. Conclusions & Recommendations.
+## Task 6. Conclusions & Recommendations.
 ### Key Findings:
 - Super High (skew): 1% of players bring a big revenue. Looks like they play rare but big bets.
 - Springs: There are a decent set of players who play by small, but do it consistently and thus generate a good money.
