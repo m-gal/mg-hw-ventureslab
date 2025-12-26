@@ -314,7 +314,6 @@ Looking on Radars and Dashboard I could say the next:\
 - Medium Activity from last date. Sporadic?
 - Casino players.
 - Highest profitability for Casino.\
-
     _**Actions**_: Cross-sell sports bets,\
     Personalized sports recommendations,\
     Low-barrier for seconds bets,\
@@ -323,7 +322,6 @@ Looking on Radars and Dashboard I could say the next:\
 **Cluster 1: Lookers**:
 - Smallest sums of Deposits & Bets.
 - Frequent Activity : Few days since last activity.\
-
     _**Actions**_: Increasing Bonus sum and Probability to win,\
     In-session free 'game' offers,\
     Low-barrier for firsts bets,\
@@ -335,7 +333,6 @@ Looking on Radars and Dashboard I could say the next:\
 - Highest Bet/Win ratio.
 - Medium Revenue/Deposits ratio.
 - Slightly prefer Casino.\
-
     _**Actions**_:  Cross-sell sports to casino bettors (and vice versa),\
     Personalized sport to bet (or casino) recommendations,\
     Personalized additional promo offers,\
@@ -350,7 +347,6 @@ Looking on Radars and Dashboard I could say the next:\
 - High Activity in Deposit & Bets.
 - Attractive Revenue/Deposits ratio.
 - Casino players.\
-
     _**Actions**_: White-glove service,\
     Personalized tracking,\
     Dedicated account management,\
